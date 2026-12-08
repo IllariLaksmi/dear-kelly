@@ -289,7 +289,7 @@ export default function Home() {
               Tu presencia, tus oraciones y tus recuerdos honran la vida de {c.nombreCompleto.split(" ")[0]} y nos llenan de consuelo.
             </p>
           </div>
-          <p className="mt-8 text-[11px] uppercase tracking-[0.24em] text-inkSoft">
+          <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-[#38452f]">
             Hecho con amor para celebrar una vida inolvidable.
           </p>
         </footer>
