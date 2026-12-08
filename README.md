@@ -12,8 +12,8 @@ Aplicación web de una sola página (mobile-first) construida con **Next.js (App
 - **Indicaciones sobre flores** (bloque configurable).
 - **Libro de condolencias**:
   - Formulario (nombre + mensaje) con validación.
-  - Persistencia **compatible con Vercel (serverless)** mediante Upstash Redis cuando está configurado.
-  - Si no hay Redis configurado, funciona en modo seguro: la API responde sin fallar y el frontend guarda/muestra mensajes en `localStorage` junto con los mensajes iniciales.
+  - Persistencia **compatible con Vercel (serverless)** mediante Upstash Redis.
+  - Los mensajes se guardan y comparten únicamente cuando Redis está disponible; si no, la interfaz informa del error y no los almacena localmente.
 
 ## Requisitos
 
@@ -61,9 +61,9 @@ pnpm build
 
 No se requiere configuración adicional para que la página funcione.
 
-## (Opcional) Activar persistencia global del libro de condolencias con Upstash Redis
+## Configurar la persistencia del libro de condolencias con Upstash Redis
 
-Por defecto, sin configuración, los mensajes nuevos se guardan en el navegador del visitante (`localStorage`) y la API responde de forma segura. Para que **todos** los visitantes vean los mismos mensajes:
+Upstash Redis es necesario para guardar y compartir los mensajes entre visitantes:
 
 1. En tu proyecto de Vercel, ve a **Storage** → crea/conecta una base **Upstash Redis** (integración de Vercel).
 2. Al conectarla, Vercel añadirá estas variables de entorno al proyecto:
@@ -71,14 +71,14 @@ Por defecto, sin configuración, los mensajes nuevos se guardan en el navegador 
    - `UPSTASH_REDIS_REST_TOKEN`
 3. Vuelve a desplegar (Redeploy) para que las variables tomen efecto.
 
-La ruta API (`src/app/api/condolencias/route.ts`) detecta automáticamente estas variables y usa Upstash. Si no existen, no falla y el frontend usa el modo local.
+La ruta API (`src/app/api/condolencias/route.ts`) detecta automáticamente estas variables y usa Upstash. Si faltan o Redis no está disponible, la API devuelve un error y el frontend no guarda el mensaje en este dispositivo.
 
 ## Estructura relevante
 
 ```text
 src/
   app/
-    api/condolencias/route.ts   # API serverless (Upstash opcional)
+    api/condolencias/route.ts   # API serverless (Upstash Redis)
     globals.css                 # estilos globales / tema
     layout.tsx                  # fuentes y metadata
     page.tsx                    # página principal

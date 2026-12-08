@@ -6,35 +6,12 @@ import type { Condolencia } from "@/config/esquela.config";
 
 type CondolenciaItem = Condolencia & { fecha: string };
 
-const STORAGE_KEY = "dearkelly:condolencias";
-
 function normalize(items: Condolencia[]): CondolenciaItem[] {
   return items.map((c) => ({
     nombre: c.nombre,
     mensaje: c.mensaje,
     fecha: c.fecha || new Date().toISOString().slice(0, 10),
   }));
-}
-
-function readLocal(): CondolenciaItem[] {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as CondolenciaItem[];
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter((x) => x && x.nombre && x.mensaje && x.fecha);
-  } catch {
-    return [];
-  }
-}
-
-function writeLocal(items: CondolenciaItem[]) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  } catch {
-    // ignore storage errors
-  }
 }
 
 function formatDate(isoDate: string) {
@@ -49,18 +26,19 @@ export function Condolencias({ iniciales }: { iniciales: Condolencia[] }) {
   const [mensaje, setMensaje] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">("idle");
   const [feedback, setFeedback] = useState("");
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
-      const local = readLocal();
       try {
         const res = await fetch("/api/condolencias", { cache: "no-store" });
-        const data = (await res.json()) as { items?: CondolenciaItem[] };
+        const data = (await res.json()) as { items?: CondolenciaItem[]; ok?: boolean };
+        if (!res.ok || !data.ok) throw new Error("No se pudieron cargar los mensajes.");
         const remote = Array.isArray(data.items) ? data.items : [];
         if (cancelled) return;
-        // Merge: remote (shared) + local-only entries, dedup by nombre+mensaje+fecha, newest first.
-        const merged = [...remote, ...local, ...normalize(iniciales)];
+        setLoadError(false);
+        const merged = [...remote, ...normalize(iniciales)];
         const seen = new Set<string>();
         const deduped: CondolenciaItem[] = [];
         for (const it of merged) {
@@ -73,9 +51,8 @@ export function Condolencias({ iniciales }: { iniciales: Condolencia[] }) {
         setItems(deduped);
       } catch {
         if (cancelled) return;
-        const merged = [...local, ...normalize(iniciales)];
-        merged.sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0));
-        setItems(merged);
+        setItems(normalize(iniciales));
+        setLoadError(true);
       }
     };
     load();
@@ -108,28 +85,13 @@ export function Condolencias({ iniciales }: { iniciales: Condolencia[] }) {
       const newItem = data.item;
       const next = [newItem, ...items];
       setItems(next);
-      // Always keep a local copy as a friendly fallback.
-      const local = readLocal();
-      writeLocal([newItem, ...local].slice(0, 100));
       setNombre("");
       setMensaje("");
       setStatus("ok");
       setFeedback("Gracias por tu mensaje. Quedó guardado con mucho cariño.");
     } catch (err) {
-      // Safe fallback: keep it locally so the message is not lost.
-      const localItem: CondolenciaItem = {
-        nombre: n,
-        mensaje: m,
-        fecha: new Date().toISOString().slice(0, 10),
-      };
-      const next = [localItem, ...items];
-      setItems(next);
-      const local = readLocal();
-      writeLocal([localItem, ...local].slice(0, 100));
-      setNombre("");
-      setMensaje("");
-      setStatus("ok");
-      setFeedback("Tu mensaje se guardó en este dispositivo. Gracias por acompañarnos.");
+      setStatus("error");
+      setFeedback(err instanceof Error ? err.message : "No se pudo guardar el mensaje. Inténtalo más tarde.");
       console.error(err);
     }
   };
@@ -194,6 +156,11 @@ export function Condolencias({ iniciales }: { iniciales: Condolencia[] }) {
 
       <div className="space-y-4">
         <h3 className="font-serif text-xl font-normal text-[#38452f]">Mensajes de cariño</h3>
+        {loadError && (
+          <p className="text-sm text-clayDeep" role="alert">
+            No se pudieron cargar los mensajes compartidos. Inténtalo de nuevo más tarde.
+          </p>
+        )}
         {items.length === 0 ? (
           <p className="text-sm text-inkSoft">Aún no hay mensajes. Sé el primero en dejar un recuerdo.</p>
         ) : (
