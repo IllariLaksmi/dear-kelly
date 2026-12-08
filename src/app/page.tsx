@@ -121,7 +121,7 @@ export default function Home() {
               </div>
 
               {/* Foto en papel, con cinta japonesa */}
-              <figure className="relative z-10 w-[228px] rounded-[2px] bg-[#faf6ec] p-2.5 pb-0 shadow-[0_22px_40px_rgba(70,60,45,0.22)] sm:w-[260px]">
+              <figure className="relative z-10 w-[228px] rounded-[2px] bg-[#faf6ec] p-2.5 shadow-[0_22px_40px_rgba(70,60,45,0.22)] sm:w-[260px]">
                 <Tape className="-top-3 left-1/2 z-20 h-5 w-24 -translate-x-1/2 -rotate-2" />
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#e7ddcd]">
                   {c.fotoUrl ? (
@@ -144,9 +144,6 @@ export default function Home() {
                     </div>
                   )}
                 </div>
-                <figcaption className="pb-4 pt-4 text-center font-script text-xl leading-snug text-ink sm:text-2xl">
-                  {c.leyendaFoto}
-                </figcaption>
               </figure>
             </div>
           </div>
@@ -166,7 +163,7 @@ export default function Home() {
           </div>
 
           <nav aria-label="Ir a sección" className="mx-auto mt-8 w-full max-w-xl">
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <ul className="grid grid-cols-3 gap-3">
               <li>
                 <a href="#detalles-misa" className="btn-83">
                   <span className="btn-83-text">Misa</span>
@@ -176,12 +173,6 @@ export default function Home() {
               <li>
                 <a href="#acciones" className="btn-83">
                   <span className="btn-83-text">Compartir</span>
-                  <span className="btn-83-bg" aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a href="#flores" className="btn-83">
-                  <span className="btn-83-text">Flores</span>
                   <span className="btn-83-bg" aria-hidden="true" />
                 </a>
               </li>
@@ -266,38 +257,8 @@ export default function Home() {
           </PaperStack>
         </section>
 
-        {/* Flores */}
-        <section id="flores" tabIndex={-1} className="mt-10 scroll-mt-6 sm:mr-8" aria-labelledby="flores-titulo">
-          <PaperStack tape="none" backingTilt={-0.3}>
-            <div className="relative overflow-hidden rounded-[2px] border border-leaf/40 bg-[#e9f1d6]/95 p-6 text-ink shadow-[0_20px_45px_rgba(55,68,48,0.12)] sm:p-8">
-              <div className="pointer-events-none absolute -right-8 -top-8 h-36 w-36 text-mossDeep/15" aria-hidden="true">
-                <FlowerIcon className="h-full w-full" />
-              </div>
-              <div className="relative">
-                <div className="flex items-start gap-4">
-                  <span className="inline-flex h-11 w-11 flex-none items-center justify-center rounded-[2px] border border-mossSoft/40 bg-mossSoft/15 text-mossDeep">
-                    <FlowerIcon className="h-7 w-7" />
-                  </span>
-                  <div>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.32em] text-clayDeep">Un gesto de amor</span>
-                    <h2 id="flores-titulo" className="mt-2 font-serif text-2xl font-normal leading-tight text-[#38452f]">
-                      {c.flores.titulo}
-                    </h2>
-                  </div>
-                </div>
-                <p className="mt-4 text-[15px] leading-relaxed text-inkSoft">{c.flores.descripcion}</p>
-                <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-inkSoft" aria-hidden="true">
-                  Orquídeas · Heliconias · Hojas tropicales
-                </p>
-              </div>
-            </div>
-          </PaperStack>
-        </section>
-
-        <FloralDivider className="my-12" />
-
         {/* Condolencias */}
-        <section id="condolencias" tabIndex={-1} className="scroll-mt-6 sm:ml-4" aria-labelledby="condolencias-titulo">
+        <section id="condolencias" tabIndex={-1} className="mt-12 scroll-mt-6 sm:ml-4" aria-labelledby="condolencias-titulo">
           <PaperStack tape="none" backingTilt={0.45}>
             <div className="rounded-[2px] border border-clay/30 bg-[#f4e7dc]/95 p-6 text-ink shadow-[0_20px_45px_rgba(85,60,45,0.12)] sm:p-8">
               <span className="text-[11px] font-semibold uppercase tracking-[0.32em] text-clayDeep">Libro de recuerdos</span>
