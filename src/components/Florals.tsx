@@ -63,15 +63,15 @@
 export function FloralDivider({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-center justify-center gap-3 ${className}`} aria-hidden="true">
-      <span className="w-16 border-t border-dashed border-stone-400/30 sm:w-24" />
+      <span className="w-16 border-t border-dashed border-stone-500/60 sm:w-24" />
       <svg width="56" height="24" viewBox="0 0 56 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-coral opacity-90">
-        <path d="M28 20C28 14 24 10 18 8C14 6 8 7 4 10C8 12 14 13 18 12C22 14 26 17 28 20Z" fill="#2F5B3A" fillOpacity="0.18" stroke="#2F5B3A" strokeWidth="0.8"/>
-        <path d="M28 20C28 14 32 10 38 8C42 6 48 7 52 10C48 12 42 13 38 12C34 14 30 17 28 20Z" fill="#2F5B3A" fillOpacity="0.18" stroke="#2F5B3A" strokeWidth="0.8"/>
+        <path d="M28 20C28 14 24 10 18 8C14 6 8 7 4 10C8 12 14 13 18 12C22 14 26 17 28 20Z" fill="#2F5B3A" fillOpacity="0.38" stroke="#2F5B3A" strokeWidth="1.1"/>
+        <path d="M28 20C28 14 32 10 38 8C42 6 48 7 52 10C48 12 42 13 38 12C34 14 30 17 28 20Z" fill="#2F5B3A" fillOpacity="0.38" stroke="#2F5B3A" strokeWidth="1.1"/>
         <circle cx="28" cy="10" r="3" fill="#E7C97A" fillOpacity="0.8"/>
-        <circle cx="28" cy="10" r="1.3" fill="#D9896A" fillOpacity="0.75"/>
-        <path d="M28 13V20" stroke="#2F5B3A" strokeWidth="0.8" strokeOpacity="0.5"/>
+        <circle cx="28" cy="10" r="1.3" fill="#D9896A" fillOpacity="0.9"/>
+        <path d="M28 13V20" stroke="#2F5B3A" strokeWidth="1.1" strokeOpacity="0.8"/>
       </svg>
-      <span className="w-16 border-t border-dashed border-stone-400/30 sm:w-24" />
+      <span className="w-16 border-t border-dashed border-stone-500/60 sm:w-24" />
     </div>
   );
 }
@@ -79,15 +79,15 @@ export function FloralDivider({ className = "" }: { className?: string }) {
 export function FlowerIcon({ className = "h-10 w-10" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
-      <ellipse cx="24" cy="12" rx="5" ry="9" fill="#A8C49A" fillOpacity="0.28" stroke="#7FA07A" strokeWidth="1"/>
-      <ellipse cx="24" cy="12" rx="5" ry="9" fill="#E7C97A" fillOpacity="0.2" stroke="#D9B96A" strokeWidth="1" transform="rotate(72 24 24)"/>
-      <ellipse cx="24" cy="12" rx="5" ry="9" fill="#A8C49A" fillOpacity="0.24" stroke="#7FA07A" strokeWidth="1" transform="rotate(144 24 24)"/>
-      <ellipse cx="24" cy="12" rx="5" ry="9" fill="#E7C97A" fillOpacity="0.2" stroke="#D9B96A" strokeWidth="1" transform="rotate(216 24 24)"/>
-      <ellipse cx="24" cy="12" rx="5" ry="9" fill="#A8C49A" fillOpacity="0.24" stroke="#7FA07A" strokeWidth="1" transform="rotate(288 24 24)"/>
+      <ellipse cx="24" cy="12" rx="5" ry="9" fill="#A8C49A" fillOpacity="0.48" stroke="#52664B" strokeWidth="1.2"/>
+      <ellipse cx="24" cy="12" rx="5" ry="9" fill="#E7C97A" fillOpacity="0.42" stroke="#8A7040" strokeWidth="1.2" transform="rotate(72 24 24)"/>
+      <ellipse cx="24" cy="12" rx="5" ry="9" fill="#A8C49A" fillOpacity="0.44" stroke="#52664B" strokeWidth="1.2" transform="rotate(144 24 24)"/>
+      <ellipse cx="24" cy="12" rx="5" ry="9" fill="#E7C97A" fillOpacity="0.42" stroke="#8A7040" strokeWidth="1.2" transform="rotate(216 24 24)"/>
+      <ellipse cx="24" cy="12" rx="5" ry="9" fill="#A8C49A" fillOpacity="0.44" stroke="#52664B" strokeWidth="1.2" transform="rotate(288 24 24)"/>
       <circle cx="24" cy="24" r="4" fill="#E7C97A" fillOpacity="0.85"/>
-      <circle cx="24" cy="24" r="1.8" fill="#D9896A" fillOpacity="0.7"/>
-      <path d="M24 28V44" stroke="#2F5B3A" strokeWidth="1.2" strokeOpacity="0.6"/>
-      <path d="M24 36C18 34 14 35 11 38C16 39 21 38 24 36Z" fill="#2F5B3A" fillOpacity="0.2" stroke="#2F5B3A" strokeWidth="0.8" strokeOpacity="0.5"/>
+      <circle cx="24" cy="24" r="1.8" fill="#A64F36" fillOpacity="0.9"/>
+      <path d="M24 28V44" stroke="#2F5B3A" strokeWidth="1.5" strokeOpacity="0.9"/>
+      <path d="M24 36C18 34 14 35 11 38C16 39 21 38 24 36Z" fill="#2F5B3A" fillOpacity="0.38" stroke="#2F5B3A" strokeWidth="1" strokeOpacity="0.85"/>
     </svg>
   );
 }

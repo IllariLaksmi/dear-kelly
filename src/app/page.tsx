@@ -6,6 +6,7 @@ import { ShareActions } from "@/components/ShareActions";
 import { Condolencias } from "@/components/Condolencias";
 import { MapPinIcon, ClockIcon } from "@/components/Icons";
 import { PaperStack, Tape } from "@/components/Paper";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 export default function Home() {
   const c = esquelaConfig;
@@ -13,6 +14,7 @@ export default function Home() {
 
   return (
     <main id="contenido" className="relative min-h-screen overflow-x-hidden bg-[#e4ead6]">
+      <ScrollReveal />
       <a
         href="#detalles-misa"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[2px] focus:bg-[#edf2e0] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-card"
@@ -187,7 +189,7 @@ export default function Home() {
         </header>
 
         {/* Misa */}
-        <section id="detalles-misa" tabIndex={-1} className="mt-14 scroll-mt-6 sm:mr-6" aria-labelledby="misa-titulo">
+        <section id="detalles-misa" tabIndex={-1} className="scroll-reveal mt-14 scroll-mt-6 sm:mr-6" aria-labelledby="misa-titulo">
           <PaperStack tape="none" backingTilt={-0.4}>
             <div className="rounded-[2px] border border-mossSoft/30 bg-[#edf2e0]/95 p-6 text-ink shadow-[0_20px_45px_rgba(55,68,48,0.12)] sm:p-8">
               <div className="mb-6 flex items-start gap-4">
@@ -238,7 +240,7 @@ export default function Home() {
         </section>
 
         {/* Acciones rápidas */}
-        <section id="acciones" tabIndex={-1} className="mt-10 scroll-mt-6 sm:ml-8" aria-labelledby="acciones-titulo">
+        <section id="acciones" tabIndex={-1} className="scroll-reveal mt-10 scroll-mt-6 sm:ml-8" aria-labelledby="acciones-titulo">
           <PaperStack tape="none" backingTilt={0.35}>
             <div className="rounded-[2px] border border-clay/30 bg-[#f4e7dc]/95 p-6 text-ink shadow-[0_20px_45px_rgba(85,60,45,0.12)] sm:p-8">
               <h2 id="acciones-titulo" className="font-serif text-2xl font-normal leading-tight text-[#38452f] sm:text-3xl">
@@ -258,7 +260,7 @@ export default function Home() {
         </section>
 
         {/* Condolencias */}
-        <section id="condolencias" tabIndex={-1} className="mt-12 scroll-mt-6 sm:ml-4" aria-labelledby="condolencias-titulo">
+        <section id="condolencias" tabIndex={-1} className="scroll-reveal mt-12 scroll-mt-6 sm:ml-4" aria-labelledby="condolencias-titulo">
           <PaperStack tape="none" backingTilt={0.45}>
             <div className="rounded-[2px] border border-clay/30 bg-[#f4e7dc]/95 p-6 text-ink shadow-[0_20px_45px_rgba(85,60,45,0.12)] sm:p-8">
               <span className="text-[11px] font-semibold uppercase tracking-[0.32em] text-clayDeep">Libro de recuerdos</span>
@@ -275,13 +277,13 @@ export default function Home() {
           </PaperStack>
         </section>
 
-        <footer className="mt-14 border-t border-mossSoft/30 pb-4 pt-8 text-center">
+        <footer className="scroll-reveal mt-14 border-t border-mossSoft/30 pb-4 pt-8 text-center">
           <div className="mx-auto mb-4 flex justify-center">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-mossSoft/35 text-mossDeep">
               <FlowerIcon className="h-6 w-6" />
             </span>
           </div>
-          <p className="font-script text-4xl text-mossDeep">Gracias por acompañarnos</p>
+          <p className="font-script text-4xl text-[#38452f]">Gracias por acompañarnos</p>
           <div className="mx-auto mt-5 max-w-sm rounded-[2px] border border-mossSoft/30 bg-[#f5ebdf]/85 px-5 py-4">
             <p className="text-sm leading-relaxed text-inkSoft">
               Tu presencia, tus oraciones y tus recuerdos honran la vida de {c.nombreCompleto.split(" ")[0]} y nos llenan de consuelo.

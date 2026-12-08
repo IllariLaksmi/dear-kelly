@@ -184,3 +184,34 @@ body {
 .animate-fade-rise {
   animation: fade-rise 0.8s ease-out both;
 }
+
+.scroll-reveal {
+  transition: opacity 650ms ease-out, transform 650ms ease-out;
+}
+
+.scroll-reveals-ready .scroll-reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.scroll-reveals-ready .scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-rise,
+  .scroll-reveal {
+    animation: none;
+    transition: none;
+  }
+
+  .scroll-reveals-ready .scroll-reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+}
