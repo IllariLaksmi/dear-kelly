@@ -7,9 +7,13 @@ import { Condolencias } from "@/components/Condolencias";
 import { MapPinIcon, ClockIcon } from "@/components/Icons";
 import { PaperStack, Tape } from "@/components/Paper";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { readCondolencias } from "@/lib/condolencias";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
   const c = esquelaConfig;
+  const condolencias = await readCondolencias();
   const mapHref = c.misa.googleMapsUrl;
 
   return (
@@ -271,16 +275,20 @@ export default function Home() {
                 Tus palabras y recuerdos son un abrazo para nuestra familia y una forma hermosa de mantener viva su luz.
               </p>
               <div className="mt-6">
-                <Condolencias iniciales={c.condolenciasIniciales} />
+                <Condolencias
+                  iniciales={c.condolenciasIniciales}
+                  compartidas={condolencias.ok ? condolencias.items : []}
+                  loadError={!condolencias.ok}
+                />
               </div>
             </div>
           </PaperStack>
         </section>
 
-        <footer className="scroll-reveal mt-14 border-t border-mossSoft/30 pb-4 pt-8 text-center">
+        <footer className="scroll-reveal mt-14 border-t-2 border-[#52664b]/65 pb-4 pt-8 text-center">
           <div className="mx-auto mb-4 flex justify-center">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-mossSoft/35 text-mossDeep">
-              <FlowerIcon className="h-6 w-6" />
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#52664b]/70 bg-[#eef3e4]/80 text-mossDeep shadow-sm">
+              <FlowerIcon className="h-8 w-8" />
             </span>
           </div>
           <p className="font-script text-4xl text-[#38452f]">Gracias por acompañarnos</p>
@@ -289,7 +297,7 @@ export default function Home() {
               Tu presencia, tus oraciones y tus recuerdos honran la vida de {c.nombreCompleto.split(" ")[0]} y nos llenan de consuelo.
             </p>
           </div>
-          <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-[#38452f]">
+          <p className="mt-8 text-xs font-black uppercase tracking-[0.2em] text-[#38452f]">
             Hecho con amor para celebrar una vida inolvidable.
           </p>
         </footer>

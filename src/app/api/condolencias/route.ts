@@ -1,43 +1,6 @@
 import { NextResponse } from "next/server";
-
-export type CondolenciaItem = {
-  nombre: string;
-  mensaje: string;
-  fecha: string;
-};
-
-const KEY = "dearkelly:condolencias";
-
-function redisConfig(): { url: string; token: string } | null {
-  // Acepta tanto la integración nueva de Upstash como la antigua Vercel KV.
-  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-  const token =
-    process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
-  return url && token ? { url, token } : null;
-}
-
-function hasRedis() {
-  return redisConfig() !== null;
-}
-
-async function upstashFetch<T>(command: unknown[]): Promise<T> {
-  const config = redisConfig();
-  if (!config) throw new Error("Redis no configurado");
-  const res = await fetch(config.url, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${config.token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(command),
-    cache: "no-store",
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Upstash error ${res.status}: ${text}`);
-  }
-  return (await res.json()) as T;
-}
+import { readCondolencias, saveCondolencia } from "@/lib/condolencias";
+import type { CondolenciaItem } from "@/lib/condolencias";
 
 function sanitize(input: unknown, max: number) {
   return String(input ?? "")
@@ -46,32 +9,14 @@ function sanitize(input: unknown, max: number) {
 }
 
 export async function GET() {
-  if (!hasRedis()) {
+  const result = await readCondolencias();
+  if (!result.ok) {
     return NextResponse.json(
-      { ok: false, error: "El libro de condolencias no está disponible." },
-      { status: 503 }
+      { ok: false, error: result.error },
+      { status: result.status }
     );
   }
-  try {
-    // LRANGE returns newest-first if we LPUSH
-    const data = await upstashFetch<{ result: string[] | null }>(["LRANGE", KEY, 0, 99]);
-    const items: CondolenciaItem[] = (data.result || [])
-      .map((raw) => {
-        try {
-          return JSON.parse(raw) as CondolenciaItem;
-        } catch {
-          return null;
-        }
-      })
-      .filter((x): x is CondolenciaItem => Boolean(x && x.nombre && x.mensaje && x.fecha));
-    return NextResponse.json({ ok: true, storage: "upstash", items });
-  } catch (error) {
-    console.error("Error leyendo condolencias:", error);
-    return NextResponse.json(
-      { ok: false, error: "No se pudieron cargar los mensajes." },
-      { status: 502 }
-    );
-  }
+  return NextResponse.json({ ok: true, storage: "upstash", items: result.items });
 }
 
 export async function POST(request: Request) {
@@ -98,23 +43,12 @@ export async function POST(request: Request) {
     fecha: new Date().toISOString().slice(0, 10),
   };
 
-  if (!hasRedis()) {
+  const result = await saveCondolencia(item);
+  if (!result.ok) {
     return NextResponse.json(
-      { ok: false, error: "El libro de condolencias no está disponible." },
-      { status: 503 }
+      { ok: false, error: result.error },
+      { status: result.status }
     );
   }
-
-  try {
-    await upstashFetch(["LPUSH", KEY, JSON.stringify(item)]);
-    // keep list bounded
-    await upstashFetch(["LTRIM", KEY, 0, 199]);
-    return NextResponse.json({ ok: true, storage: "upstash", item });
-  } catch (error) {
-    console.error("Error guardando condolencia:", error);
-    return NextResponse.json(
-      { ok: false, error: "No se pudo guardar el mensaje. Inténtalo más tarde." },
-      { status: 502 }
-    );
-  }
+  return NextResponse.json({ ok: true, storage: "upstash", item });
 }

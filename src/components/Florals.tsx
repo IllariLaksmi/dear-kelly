@@ -63,15 +63,15 @@
 export function FloralDivider({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-center justify-center gap-3 ${className}`} aria-hidden="true">
-      <span className="w-16 border-t border-dashed border-stone-500/60 sm:w-24" />
-      <svg width="56" height="24" viewBox="0 0 56 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-coral opacity-90">
-        <path d="M28 20C28 14 24 10 18 8C14 6 8 7 4 10C8 12 14 13 18 12C22 14 26 17 28 20Z" fill="#2F5B3A" fillOpacity="0.38" stroke="#2F5B3A" strokeWidth="1.1"/>
-        <path d="M28 20C28 14 32 10 38 8C42 6 48 7 52 10C48 12 42 13 38 12C34 14 30 17 28 20Z" fill="#2F5B3A" fillOpacity="0.38" stroke="#2F5B3A" strokeWidth="1.1"/>
-        <circle cx="28" cy="10" r="3" fill="#E7C97A" fillOpacity="0.8"/>
-        <circle cx="28" cy="10" r="1.3" fill="#D9896A" fillOpacity="0.9"/>
-        <path d="M28 13V20" stroke="#2F5B3A" strokeWidth="1.1" strokeOpacity="0.8"/>
+      <span className="w-16 border-t-[3px] border-solid border-stone-700/75 sm:w-24" />
+      <svg width="64" height="28" viewBox="0 0 56 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M28 20C28 14 24 10 18 8C14 6 8 7 4 10C8 12 14 13 18 12C22 14 26 17 28 20Z" fill="#2F5B3A" fillOpacity="0.72" stroke="#263D2B" strokeWidth="1.8"/>
+        <path d="M28 20C28 14 32 10 38 8C42 6 48 7 52 10C48 12 42 13 38 12C34 14 30 17 28 20Z" fill="#2F5B3A" fillOpacity="0.72" stroke="#263D2B" strokeWidth="1.8"/>
+        <circle cx="28" cy="10" r="3.5" fill="#D8AD4B"/>
+        <circle cx="28" cy="10" r="1.5" fill="#A64F36"/>
+        <path d="M28 13V20" stroke="#263D2B" strokeWidth="1.8"/>
       </svg>
-      <span className="w-16 border-t border-dashed border-stone-500/60 sm:w-24" />
+      <span className="w-16 border-t-[3px] border-solid border-stone-700/75 sm:w-24" />
     </div>
   );
 }

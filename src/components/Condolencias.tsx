@@ -1,10 +1,9 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CandleIcon } from "./Florals";
 import type { Condolencia } from "@/config/esquela.config";
-
-type CondolenciaItem = Condolencia & { fecha: string };
+import type { CondolenciaItem } from "@/lib/condolencias";
 
 function normalize(items: Condolencia[]): CondolenciaItem[] {
   return items.map((c) => ({
@@ -14,52 +13,38 @@ function normalize(items: Condolencia[]): CondolenciaItem[] {
   }));
 }
 
+function mergeItems(shared: CondolenciaItem[], initial: Condolencia[]) {
+  const merged = [...shared, ...normalize(initial)];
+  const seen = new Set<string>();
+  const deduped = merged.filter((item) => {
+    const key = `${item.nombre}||${item.mensaje}||${item.fecha}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return deduped.sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0));
+}
+
 function formatDate(isoDate: string) {
   const d = new Date(isoDate + "T00:00:00");
   if (Number.isNaN(d.getTime())) return isoDate;
   return d.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
 }
 
-export function Condolencias({ iniciales }: { iniciales: Condolencia[] }) {
-  const [items, setItems] = useState<CondolenciaItem[]>(() => normalize(iniciales));
+export function Condolencias({
+  iniciales,
+  compartidas,
+  loadError,
+}: {
+  iniciales: Condolencia[];
+  compartidas: CondolenciaItem[];
+  loadError: boolean;
+}) {
+  const [items, setItems] = useState<CondolenciaItem[]>(() => mergeItems(compartidas, iniciales));
   const [nombre, setNombre] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">("idle");
   const [feedback, setFeedback] = useState("");
-  const [loadError, setLoadError] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    const load = async () => {
-      try {
-        const res = await fetch("/api/condolencias", { cache: "no-store" });
-        const data = (await res.json()) as { items?: CondolenciaItem[]; ok?: boolean };
-        if (!res.ok || !data.ok) throw new Error("No se pudieron cargar los mensajes.");
-        const remote = Array.isArray(data.items) ? data.items : [];
-        if (cancelled) return;
-        setLoadError(false);
-        const merged = [...remote, ...normalize(iniciales)];
-        const seen = new Set<string>();
-        const deduped: CondolenciaItem[] = [];
-        for (const it of merged) {
-          const k = `${it.nombre}||${it.mensaje}||${it.fecha}`;
-          if (seen.has(k)) continue;
-          seen.add(k);
-          deduped.push(it);
-        }
-        deduped.sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0));
-        setItems(deduped);
-      } catch {
-        if (cancelled) return;
-        setItems(normalize(iniciales));
-        setLoadError(true);
-      }
-    };
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, [iniciales]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
